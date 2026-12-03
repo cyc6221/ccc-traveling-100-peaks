@@ -1,5 +1,7 @@
 # The 100 Peaks Project 台灣百岳計畫
 
+**繁體中文** | [English](README.en.md)
+
 **by CCC Traveling** — 以互動地圖標記台灣百岳。
 
 > ⚠️ **開發中版本，百岳資料將逐步更新。** 目前只收錄 12 座經查證的山（玉山主峰、雪山主峰、雪山東峰、南湖大山、秀姑巒山、大霸尖山、石門山、合歡山主峰／東峰／北峰、郡大山、塔關山），不代表完整的百岳名單。
@@ -23,11 +25,12 @@ npm run preview    # 在 base path 下預覽建置結果
 - 山岳資料在 [`src/data/peaks.json`](src/data/peaks.json)，只含客觀資料，不含任何個人資訊。
 - 來源、查證規則與各山不一致處的取捨：[`docs/data-sources.md`](docs/data-sources.md)。
 - 資料目前由 Claude Code 讀取來源頁面逐字比對後填入，**尚未經維護者獨立抽查**。
+- 部分山的海拔在不同來源間相差 2–3 m，已在 `docs/data-sources.md` 標示為「較不確定」。
 
 ## 部署
 
 推送到 `main` 後由 GitHub Actions 建置並部署到 GitHub Pages。
-首次部署前需手動設定一次：repository 的 **Settings → Pages → Source** 選 **GitHub Actions**。
+fork 後首次部署前需手動設定一次：repository 的 **Settings → Pages → Source** 選 **GitHub Actions**。
 
 ## 地圖與資料授權
 
