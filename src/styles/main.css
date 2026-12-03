@@ -81,6 +81,26 @@ body {
   outline-offset: 2px;
 }
 
+/* leaflet.css 較晚載入且對 .leaflet-marker-icon 設了 display: block，需提高優先權才能置中數字。 */
+.leaflet-marker-icon.peak-cluster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--header-ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: var(--color-brand);
+  border: 3px solid var(--color-accent);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 40%);
+  cursor: pointer;
+}
+
+.peak-cluster:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
 .peak-popup {
   min-width: 8rem;
   font-size: 0.95rem;

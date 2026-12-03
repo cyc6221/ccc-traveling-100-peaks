@@ -1,4 +1,5 @@
 import L from 'leaflet';
+import { MarkerClusterGroup, type MarkerCluster } from 'leaflet.markercluster';
 import 'leaflet/dist/leaflet.css';
 import type { Peak } from '../types/peak';
 import { createPeakMarker } from './peak-marker';
@@ -34,8 +35,27 @@ export function createMap(container: HTMLElement): L.Map {
   return map;
 }
 
+// 相近的山在低縮放時合併成數字圓圈，點擊後放大展開；已在最大縮放仍重疊的會散開。
+// 叢集本身的無障礙（Tab 聚焦、Enter 啟用、aria 標籤）由 leaflet.markercluster 提供。
+const CLUSTER_RADIUS_PX = 45;
+const CLUSTER_ICON_SIZE = 38;
+
+function createClusterIcon(cluster: MarkerCluster): L.DivIcon {
+  return L.divIcon({
+    // 只放數字（number），不放任何外部資料，因此以 html 字串組裝是安全的。
+    html: `<span>${cluster.getChildCount()}</span>`,
+    className: 'peak-cluster',
+    iconSize: [CLUSTER_ICON_SIZE, CLUSTER_ICON_SIZE],
+  });
+}
+
 export function addPeakMarkers(map: L.Map, peaks: readonly Peak[]): void {
-  for (const peak of peaks) {
-    createPeakMarker(peak).addTo(map);
-  }
+  const cluster = new MarkerClusterGroup({
+    maxClusterRadius: CLUSTER_RADIUS_PX,
+    showCoverageOnHover: false,
+    iconCreateFunction: createClusterIcon,
+    clusterLabel: (group) => `${group.getChildCount()} 座山，按下展開`,
+  });
+  cluster.addLayers(peaks.map(createPeakMarker));
+  map.addLayer(cluster);
 }
