@@ -6,8 +6,6 @@
 
 > ⚠️ **Work in progress. Peak data is being added gradually.** Only 12 peaks are included so far (Yushan Main Peak, Xueshan Main Peak, Xueshan East Peak, Nanhu Dashan, Xiuguluan Shan, Dabajian Shan, Shimen Shan, Hehuan Shan Main / East / North Peak, Junda Shan, and Taguan Shan). This is not the complete list.
 
-Website: https://cyc6221.github.io/ccc-traveling-100-peaks/
-
 The website interface is in Traditional Chinese only.
 
 ## Development
