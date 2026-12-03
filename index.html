@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="The 100 Peaks Project 台灣百岳計畫｜CCC Traveling：以互動地圖標記台灣百岳（開發中版本）"
+    />
+    <!-- OSM 圖磚政策要求瀏覽器送出有效 Referer，明確指定而非依賴預設值 -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <title>The 100 Peaks Project 台灣百岳計畫｜CCC Traveling</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1 class="site-title">The 100 Peaks Project 台灣百岳計畫</h1>
+      <p class="site-subtitle">by CCC Traveling</p>
+    </header>
+    <main id="map" class="map" aria-label="台灣百岳互動地圖"></main>
+    <footer class="site-footer">
+      <p>
+        開發中版本，百岳資料將逐步更新。
+        <a href="https://github.com/cyc6221/ccc-traveling-100-peaks/blob/main/docs/data-sources.md"
+          >資料來源與查證紀錄</a
+        >。地圖資料 © OpenStreetMap contributors。
+      </p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

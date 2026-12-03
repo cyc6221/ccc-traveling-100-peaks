@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="CCC Traveling">
+  <rect width="32" height="32" rx="6" fill="#1f4e3d"/>
+  <path d="M3 25 12 10l5 8 3-4 9 11z" fill="#f4f1e8"/>
+  <circle cx="23" cy="9" r="2.5" fill="#e0a43a"/>
+</svg>
