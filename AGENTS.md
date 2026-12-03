@@ -38,6 +38,7 @@ src/main.ts                    # 唯一 import peaks.json 的地方，再把資�
 src/map/                       # map.ts（初始化、底圖）、peak-marker.ts
 src/data/peaks.json            # 僅客觀山岳資料
 src/types/peak.ts
+src/types/leaflet-markercluster.d.ts   # leaflet.markercluster 的型別宣告（見「Vite 路徑規則」）
 src/styles/main.css
 ```
 
@@ -107,6 +108,9 @@ interface Peak {
 - `public/` 靜態檔：HTML 用 `%BASE_URL%xxx`；TS 內用 `import.meta.env.BASE_URL + 'xxx'`；**禁止**以 `/` 開頭的寫死路徑。
 - `src/` 內的圖片／svg 用 `import url from './x.svg'`，由 Vite 加 hash 與 base。
 - Leaflet：`import 'leaflet/dist/leaflet.css'`；marker 用 `L.divIcon`（CSS 圓點），避開預設 icon 圖片路徑被打包破壞的問題。
+- 叢集：用 `leaflet.markercluster`（2.x，搭配 Leaflet 1.9）。相近的山在低縮放時合併成數字圓圈，點擊或按 Enter 展開。圖示用自訂 `L.divIcon`（`.peak-cluster`），**不要**匯入套件的預設 CSS 與預設配色。叢集的無障礙（Tab、Enter、`aria-label`）由套件提供，標籤文字在 `clusterLabel`。
+- 該套件 2.x 自帶的型別是給 Leaflet 2.0 的，與目前的 `@types/leaflet`（1.9）不相容，所以本專案用 `src/types/leaflet-markercluster.d.ts` 只宣告用到的部分。升級到 Leaflet 2.0 時刪除該檔、改用套件自帶型別。
+- 叢集有展開動畫，自動化測試點擊 marker 前要等動畫結束（約 1.5 秒），否則會點到動畫中的元素而誤判失敗。
 - 驗證：`npm run build && npm run preview`，在 `/ccc-traveling-100-peaks/` 下確認沒有 404。
 
 ## 地圖與版面
